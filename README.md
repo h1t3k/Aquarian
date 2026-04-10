@@ -1,6 +1,6 @@
 # Aquarian
 
-A lock screen for Debian/Linux that replaces the standard login and screensaver with a terminal aquarium. Boot straight to fish, unlock to desktop, idle back to fish.
+A screensaver for Debian/Linux that replaces the standard login and lock-screen with a terminal aquarium. Boot straight to fish, unlock to desktop, idle back to fish.
 
 ---
 
