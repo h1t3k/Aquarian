@@ -170,7 +170,7 @@ else
     perl -i -pe 's/(\$anim->animate\(\) unless\(\$paused\);)/$1\n\t\t\tsleep(0.12);/' /usr/local/bin/asciiquarium
     ok "Downloaded and patched asciiquarium"
 fi
-chmod +x /usr/local/bin/asciiquarium
+chmod 755 /usr/local/bin/asciiquarium
 
 echo -e "${BOLD}[3/10] Installing Term::Animation Perl module...${NC}"
 # Initialize local::lib for the kiosk user BEFORE installing modules
