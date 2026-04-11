@@ -198,7 +198,7 @@ ok "asciiquarium syntax OK"
 
 echo -e "${BOLD}[5/10] Installing kiosk script...${NC}"
 sed "s|^KIOSK_USER=.*|KIOSK_USER=\"${KIOSK_USER}\"|" "${SCRIPT_DIR}/kiosk-aquarium.sh" > "$KIOSK_SCRIPT"
-chmod +x "$KIOSK_SCRIPT"
+chmod 755 "$KIOSK_SCRIPT"
 ok "Installed to ${KIOSK_SCRIPT}"
 
 echo -e "${BOLD}[6/10] Setting up TTY1 auto-login for ${KIOSK_USER}...${NC}"
