@@ -328,5 +328,10 @@ echo "  Idle timeout follows GNOME Settings -> Privacy -> Screen Lock."
 echo "  SSH and other TTYs are unaffected."
 echo "  To test now: switch to TTY1 with Ctrl+Alt+F1"
 echo ""
-echo "  Trouble? See README.md -> Troubleshooting section."
+echo "  Trouble? See README.md → Troubleshooting section."
 echo "  Recovery: ssh ${KIOSK_USER}@<this-machine>"
+echo "  Rebooting in 10 seconds to start the kiosk..."
+echo "  Press Ctrl+C to cancel and reboot manually later."
+echo ""
+sleep 10
+reboot
