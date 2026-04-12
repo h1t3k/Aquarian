@@ -113,7 +113,7 @@ dbus-send --session --type=method_call \
 
 ## Troubleshooting
 
-### 🚨 I'm locked out (black screen / no login)
+### I'm locked out (black screen / no login)
 
 **Don't panic.** SSH still works.
 
@@ -227,4 +227,4 @@ sudo systemctl restart gdm3
 
 ## License
 
-Do whatever you want with it. 🐟
+Do whatever you want with it.
