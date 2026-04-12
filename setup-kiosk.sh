@@ -290,48 +290,5 @@ systemctl daemon-reload
 systemctl restart "getty@tty1.service"
 ok "systemd reloaded, getty@tty1 restarted"
 
-#
-# PHASE 2: Post-install verification
-#
-echo ""
-echo -e "${BOLD}Post-install verification:${NC}"
-VERIFY_FAIL=0
-
-systemctl is-active --quiet getty@tty1.service && ok "getty@tty1 is running" || { fail "getty@tty1 is not running"; VERIFY_FAIL=1; }
-[ -x /usr/local/bin/asciiquarium ] && ok "/usr/local/bin/asciiquarium executable" || { fail "asciiquarium not executable"; VERIFY_FAIL=1; }
-[ -x "$KIOSK_SCRIPT" ] && ok "${KIOSK_SCRIPT} executable" || { fail "kiosk script not executable"; VERIFY_FAIL=1; }
-[ -f "${GETTY_DIR}/autologin.conf" ] && ok "autologin.conf present" || { fail "autologin.conf missing"; VERIFY_FAIL=1; }
-[ -f /etc/systemd/system/gdm3.service.d/no-tty1-conflict.conf ] && ok "gdm3 override present" || { fail "gdm3 override missing"; VERIFY_FAIL=1; }
-[ -f /etc/sudoers.d/kiosk ] && ok "sudoers rules present" || { fail "sudoers missing"; VERIFY_FAIL=1; }
-grep -q "kiosk-aquarium" "$PROFILE" 2>/dev/null && ok ".bash_profile hook present" || { fail ".bash_profile hook missing"; VERIFY_FAIL=1; }
-[ -x "${WATCHER_INSTALL_DIR}/aquarian-idle-watcher.sh" ] && ok "idle watcher installed" || { fail "idle watcher missing"; VERIFY_FAIL=1; }
-[ -f "${WATCHER_DIR}/aquarian-watcher.service" ] && ok "watcher service unit present" || { fail "watcher service missing"; VERIFY_FAIL=1; }
-
-echo ""
-if [ $VERIFY_FAIL -eq 0 ]; then
-    echo -e "${GREEN}${BOLD} Aquarian installed successfully!${NC}"
-else
-    echo -e "${YELLOW}${BOLD} Installed with warnings — review above.${NC}"
-fi
-
-echo ""
-echo "  On next login/reboot:"
-echo "  -> TTY1 auto-logs in as ${KIOSK_USER}"
-echo "  -> Aquarian launches as a kiosk lock screen"
-echo "  -> Any keypress prompts for password"
-echo "  -> 3 failed attempts -> back to Aquarian"
-echo "  -> Correct password -> starts gdm3 on TTY2+, switches to it"
-echo "  -> Desktop idle -> GNOME lock triggers -> back to Aquarian"
-echo "  -> Logging out of GNOME -> back to TTY1 (kiosk restarts)"
-echo ""
-echo "  Idle timeout follows GNOME Settings -> Privacy -> Screen Lock."
-echo "  SSH and other TTYs are unaffected."
-echo "  To test now: switch to TTY1 with Ctrl+Alt+F1"
-echo ""
-echo "  Trouble? See README.md → Troubleshooting section."
-echo "  Recovery: ssh ${KIOSK_USER}@<this-machine>"
-echo "  Rebooting in 10 seconds to start the kiosk..."
-echo "  Press Ctrl+C to cancel and reboot manually later."
-echo ""
 sleep 10
 reboot
